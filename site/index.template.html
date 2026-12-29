@@ -356,7 +356,7 @@ __STAT_GAME_DATA__
  }
  function schedule(){
   clearTimeout(timer);
-  if(photos.length>1&&!paused&&!document.hidden)timer=setTimeout(advance,10000);
+  if(photos.length>1&&!paused&&!document.hidden)timer=setTimeout(advance,5000);
  }
  async function advance(){
   if(busy)return;

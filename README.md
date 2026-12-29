@@ -20,6 +20,6 @@ Open `http://localhost:8000`. Change `site/index.template.html` to edit the app.
 
 ## CFB Chaos
 
-Upload the weekly recap PDF to `assets/recaps/` as before (for example, `Week 15 Recap.pdf` or `Bowls Recap.pdf`). The deployment automatically renders image-dominant collage pages into a full-size WebP slideshow and smaller thumbnails. The original PDF and its collage order stay intact. Text-heavy standings and write-up pages are excluded. The gallery opens with the newest recap and supports filtering by week.
+Upload the weekly recap PDF to `assets/recaps/` as before (for example, `Week 15 Recap.pdf` or `Bowls Recap.pdf`). The deployment automatically renders image-dominant collage pages into a full-size WebP slideshow and smaller thumbnails. The original PDF and its collage order stay intact. Text-heavy standings and write-up pages are excluded. The gallery opens with the newest recap and supports filtering by week. The masthead also rotates individual embedded recap photos behind a dark gradient. Only separately embedded, appropriately sized pictures are used (flattened collage pages stay in the full gallery). New header photos are generated on every deployment; the header is static when reduced motion is enabled and can be paused.
 
 The published site is generated in `dist/` by GitHub Actions. The checked-in `docs/index.html` is an older standalone snapshot; run the local build above to regenerate `docs/` with the complete gallery and current workbook.

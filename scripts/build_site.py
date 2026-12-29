@@ -78,7 +78,9 @@ def main():
         raise ValueError("Expected exactly one data placeholder")
     output = ROOT/args.output
     output.mkdir(parents=True,exist_ok=True)
-    data["gallery"] = render_gallery(ROOT/"assets"/"recaps", output, REPO)
+    data["headerPhotos"] = []
+    data["gallery"] = render_gallery(ROOT/"assets"/"recaps", output, REPO, data["headerPhotos"])
+    print(f"Extracted {len(data['headerPhotos'])} individual masthead photos.")
     print(f"Rendered {len(data['gallery'])} collage pages.")
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace("</","<\\/")
     (output/"index.html").write_text(template.replace("__STAT_GAME_DATA__",text),encoding="utf-8")

@@ -11,7 +11,7 @@ def week_number(week):
     return 17 if week == "Bowls" else int(week.split()[-1])
 
 
-def render_gallery(recap_dir: Path, output: Path, repo: str):
+def render_gallery(recap_dir: Path, output: Path, repo: str, header_photos: list | None = None):
     """Generate WebP slides and thumbnails, leaving the PDFs unchanged.
 
     The existing recaps have a text-heavy intro and results, followed by
@@ -23,6 +23,12 @@ def render_gallery(recap_dir: Path, output: Path, repo: str):
     for old in gallery_dir.glob("*-p*.webp"):
         old.unlink()
     slides = []
+    photo_dir = output / "header-photos"
+    if header_photos is not None:
+        photo_dir.mkdir(parents=True, exist_ok=True)
+        for old in photo_dir.glob("*.webp"):
+            old.unlink()
+    seen_photos = set()
     for pdf in sorted(recap_dir.glob("*.pdf")):
         match = re.match(r"^(Week \d+|Bowls)\b", pdf.name, re.I)
         if not match:
@@ -37,7 +43,8 @@ def render_gallery(recap_dir: Path, output: Path, repo: str):
                 # A standings chart/graph is never a collage by itself.
                 if i == 0 or len(page.get_text().strip()) > 120:
                     continue
-                boxes = [pymupdf.Rect(im["bbox"]) & page.rect for im in page.get_image_info()]
+                images = page.get_image_info(hashes=header_photos is not None)
+                boxes = [pymupdf.Rect(im["bbox"]) & page.rect for im in images]
                 boxes = [box for box in boxes if not box.is_empty and box.get_area() > 0]
                 if not boxes or sum(b.get_area() for b in boxes) < 0.16 * page.rect.get_area():
                     continue
@@ -55,6 +62,27 @@ def render_gallery(recap_dir: Path, output: Path, repo: str):
                 thumb = full.copy()
                 thumb.thumbnail((320, 320), Image.Resampling.LANCZOS)
                 thumb.save(gallery_dir / f"{key}-thumb.webp", quality=78, method=4)
+                # Each picture is extracted at its original placement. Single-image
+                # pages may be flattened collages, so do not guess at their borders.
+                if header_photos is not None and len(images) > 1:
+                    for k, im in enumerate(images, 1):
+                        rect = pymupdf.Rect(im["bbox"]) & page.rect
+                        digest = im.get("digest")
+                        if (rect.is_empty or rect.width < 70 or rect.height < 60
+                                or im["width"] < 300 or im["height"] < 180
+                                or not .75 <= rect.width / rect.height <= 3.5
+                                or (digest is not None and digest in seen_photos)):
+                            continue
+                        ratio = min(640 / rect.width, 420 / rect.height, 3)
+                        pic = page.get_pixmap(matrix=pymupdf.Matrix(ratio, ratio),
+                                             clip=rect, alpha=False, colorspace=pymupdf.csRGB)
+                        photo = Image.frombytes("RGB", (pic.width, pic.height), pic.samples)
+                        filename = f"{key}-i{k:02d}.webp"
+                        photo.save(photo_dir / filename, quality=80, method=4)
+                        if digest is not None:
+                            seen_photos.add(digest)
+                        header_photos.append({"src": f"header-photos/{filename}",
+                                              "week": week, "page": i + 1})
                 group.append({
                     "id": key, "week": week, "page": i + 1,
                     "src": f"gallery/{key}.webp", "thumb": f"gallery/{key}-thumb.webp",

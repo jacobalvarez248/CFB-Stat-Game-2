@@ -131,10 +131,43 @@ body {margin:0}
 }
 @media(prefers-reduced-motion:reduce){#statgame-v2 .chaos-rail{scroll-behavior:auto}}
 
+
+/* The recap photos are ambient decoration only; the content never moves. */
+#statgame-v2 .masthead{position:relative;isolation:isolate;overflow:hidden;gap:12px;padding-top:14px}
+#statgame-v2 .masthead .brandmark{position:relative;z-index:2;min-height:80px;font-size:24px}
+#statgame-v2 .masthead .brandmark small{color:#d4e0f0}
+#statgame-v2 .masthead .emblem{width:43px;height:43px;font-size:17px}
+#statgame-v2 .masthead-actions{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
+#statgame-v2 .masthead nav{position:relative;z-index:2}
+#statgame-v2 .masthead-scenes{position:absolute;inset:0 0 0 auto;width:min(83%,1140px);z-index:0;pointer-events:none;overflow:hidden}
+#statgame-v2 .masthead-scene{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:2px;opacity:0;transition:opacity 1.8s ease-in-out}
+#statgame-v2 .masthead-scene.visible{opacity:1}
+#statgame-v2 .masthead-scene img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:50% 42%;display:block}
+#statgame-v2 .masthead::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#102747 0%,rgba(16,39,71,.96) 20%,rgba(16,39,71,.12) 72%),linear-gradient(90deg,#102747 5%,#102747 25%,rgba(16,39,71,.90) 36%,rgba(16,39,71,.25) 65%,rgba(16,39,71,.22) 100%)}
+#statgame-v2 .masthead nav button{color:#d7e2f0}
+#statgame-v2 .masthead nav button.active{color:#fff}
+#statgame-v2 .photo-toggle{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.53);border-radius:7px;color:white;background:rgba(16,39,71,.78);font-size:15px;font-weight:800;line-height:1}
+#statgame-v2 .photo-toggle[hidden]{display:none}
+#statgame-v2 .photo-toggle:hover{background:#102747}
+@media(max-width:700px){
+ #statgame-v2 .masthead{padding-top:10px;gap:5px}
+ #statgame-v2 .masthead .brandmark{min-height:67px;font-size:17px}
+ #statgame-v2 .masthead .emblem{width:32px;height:32px;font-size:13px}
+ #statgame-v2 .masthead .brandmark small{font-size:9px}
+ #statgame-v2 .masthead-actions{gap:4px}
+ #statgame-v2 .photo-toggle{width:28px;height:28px;font-size:12px}
+ #statgame-v2 .masthead-scenes{width:83%}
+ #statgame-v2 .masthead-scene{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #statgame-v2 .masthead-scene img:nth-child(3){display:none}
+ #statgame-v2 .masthead::after{background:linear-gradient(0deg,#102747 0%,rgba(16,39,71,.94) 22%,rgba(16,39,71,.16) 73%),linear-gradient(90deg,#102747 2%,rgba(16,39,71,.97) 25%,rgba(16,39,71,.7) 48%,rgba(16,39,71,.32) 100%)}
+}
+@media(prefers-reduced-motion:reduce){#statgame-v2 .masthead-scene{transition:none}}
+
 </style>
 <header class="masthead">
+  <div class="masthead-scenes" aria-hidden="true"><div class="masthead-scene"></div><div class="masthead-scene"></div></div>
   <div class="brandmark"><div class="emblem">CFB</div><div>CFB Stat Game<small>Season scoreboard</small></div></div>
-  <a class="submit" href="https://docs.google.com/forms/d/e/1FAIpQLSdy_WqAQlK_0gPC1xwT2mQqQucHArM9Is8jbVH3l0bVMk-HKw/viewform" target="_blank" rel="noopener noreferrer">Submit picks</a>
+  <div class="masthead-actions"><button class="photo-toggle" type="button" id="sg-photo-toggle" hidden aria-label="Pause header photos" title="Pause header photos">Ⅱ</button><a class="submit" href="https://docs.google.com/forms/d/e/1FAIpQLSdy_WqAQlK_0gPC1xwT2mQqQucHArM9Is8jbVH3l0bVMk-HKw/viewform" target="_blank" rel="noopener noreferrer">Submit picks</a></div>
   <nav aria-label="Stat Game sections"><button data-page="dashboard" class="active">Scoreboard</button><button data-page="picks">My picks</button><button data-page="explore">Pick explorer</button><button data-page="chaos">CFB Chaos</button><button data-page="archive">Archive</button></nav>
 </header>
 <main class="workspace">
@@ -305,6 +338,50 @@ __STAT_GAME_DATA__
  render();
 })();
 </script>
+<script>
+(function(){
+ const root=document.getElementById('statgame-v2'), {headerPhotos:photos=[]}=JSON.parse(root.querySelector('#sg-data').textContent);
+ if(!Array.isArray(photos)||!photos.length)return;
+ const layers=[...root.querySelectorAll('.masthead-scene')], toggle=root.querySelector('#sg-photo-toggle');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=motion.matches,active=-1,timer=null,busy=false,index=0;
+ const deck=photos.slice();
+ // Shuffle once per page visit, so different weeks appear together.
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ function button(){
+  toggle.hidden=photos.length<2;
+  toggle.textContent=paused?'▶':'Ⅱ';
+  toggle.title=paused?'Play header photos':'Pause header photos';
+  toggle.setAttribute('aria-label',toggle.title);
+ }
+ function schedule(){
+  clearTimeout(timer);
+  if(photos.length>1&&!paused&&!document.hidden)timer=setTimeout(advance,10000);
+ }
+ async function advance(){
+  if(busy)return;
+  busy=true;
+  const next=active===0?1:0, layer=layers[next];
+  const batch=Array.from({length:3},()=>deck[(index++)%deck.length]);
+  const images=batch.map(p=>{const img=new Image();img.alt='';img.decoding='async';img.src=p.src;return img});
+  const loaded=await Promise.all(images.map(img=>img.decode().then(()=>true,()=>false)));
+  if(loaded.every(Boolean)&&(active===-1||(!paused&&!document.hidden))){
+   layer.replaceChildren(...images);
+   // Force layout before toggling opacity for a clean crossfade.
+   void layer.offsetWidth;
+   layer.classList.add('visible');
+   if(active>=0)layers[active].classList.remove('visible');
+   active=next;
+  }
+  busy=false;button();schedule();
+ }
+ toggle.addEventListener('click',()=>{paused=!paused;button();schedule()});
+ document.addEventListener('visibilitychange',schedule);
+ motion.addEventListener('change',e=>{if(e.matches){paused=true;button();schedule()}});
+ advance();
+})();
+</script>
+
 </div>
 
 </body>

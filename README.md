@@ -1,0 +1,19 @@
+# CFB Stat Game 2.0
+
+A standalone redesign of the CFB Stat Game. The old Streamlit app and original repository are unchanged; this repository is a separate import of the original, including the workbook and historical recaps.
+
+## Update the scores
+1. Continue the existing Excel workflow. Recalculate and save `Stat Upload.xlsx` in Excel so formula values are cached.
+2. Replace the workbook in this repository (not the old one).
+3. The GitHub Pages workflow builds the static app from the workbook and deploys it. Monitor the **Actions** tab.
+
+The scoreboard uses the workbook's existing calculated scores, with lower scores ranking higher. Unscored selections are not counted. The submission link uses the existing Google Form, so submitting a pick here is a real submission.
+
+## Local development
+Install Python 3 and openpyxl:
+```sh
+python -m pip install openpyxl==3.1.5
+python scripts/build_site.py --output docs
+python -m http.server 8000 --directory docs
+```
+Open `http://localhost:8000`. Change `site/index.template.html` to edit the app. The workbook is never modified by the build.

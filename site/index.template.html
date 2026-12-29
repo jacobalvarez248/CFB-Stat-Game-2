@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CFB Stat Game: standings, picks, matchups, and league history.">
+<title>CFB Stat Game 2.0</title>
+<style>
+html {color-scheme:light dark;background:light-dark(#f1f4f8,#101925)}
+body {margin:0}
+</style>
+</head>
+<body>
+<div id="statgame-v2">
+<style>
+#statgame-v2{--ink:light-dark(#17243a,#eef4fb);--mut:light-dark(#5b6b80,#a9b8cc);--bg:light-dark(#f1f4f8,#101925);--paper:light-dark(#fff,#192637);--line:light-dark(#dce3ec,#34445a);--subtle:light-dark(#f5f8fc,#243347);--blue:light-dark(#254c8d,#9fc5ff);--brand:#102747;--gold:#e0b65a;--good:light-dark(#147451,#6cdbb0);--bad:light-dark(#ad4b3f,#ff9d90);font:16px/1.45 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;overflow:hidden;color-scheme:light dark;text-align:left}
+#statgame-v2 *{box-sizing:border-box} #statgame-v2 h1,#statgame-v2 h2,#statgame-v2 h3,#statgame-v2 p{margin:0} #statgame-v2 button,#statgame-v2 select,#statgame-v2 input{font:inherit} #statgame-v2 button,#statgame-v2 a,#statgame-v2 select{cursor:pointer} #statgame-v2 button:focus-visible,#statgame-v2 input:focus-visible,#statgame-v2 select:focus-visible,#statgame-v2 a:focus-visible{outline:2px solid #7ca9ed;outline-offset:2px} #statgame-v2 a{color:inherit} 
+#statgame-v2 .masthead{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px max(20px,calc((100vw - 1240px)/2)) 0;background:var(--brand);color:#fff}
+#statgame-v2 .brandmark{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:780;letter-spacing:-.025em;font-size:21px;white-space:nowrap}
+#statgame-v2 .emblem{width:36px;height:36px;display:grid;place-items:center;background:#e0b65a;color:#102747;font-weight:900;letter-spacing:-.05em;border-radius:7px;transform:skew(-7deg);font-size:15px}
+#statgame-v2 .brandmark small{display:block;font-size:12px;font-weight:600;letter-spacing:.13em;color:#b4c6e1;text-transform:uppercase}
+#statgame-v2 .submit{border:0;border-radius:7px;text-decoration:none;background:#e0b65a;color:#102747;padding:9px 13px;font-weight:750;white-space:nowrap;font-size:13px}
+#statgame-v2 nav{display:flex;gap:20px;width:100%;flex-wrap:wrap}
+#statgame-v2 nav button{border:0;background:none;color:#b9c9de;padding:12px 0 11px;font-size:15px;font-weight:650;border-bottom:3px solid transparent;white-space:nowrap}
+#statgame-v2 nav button.active{color:white;border-color:var(--gold)}
+#statgame-v2 .workspace{padding:22px 20px 24px;max-width:1280px;margin:0 auto}
+#statgame-v2 .pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+#statgame-v2 h1{font-size:32px;font-weight:780;letter-spacing:-.04em;line-height:1.12} 
+#statgame-v2 .sub{color:var(--mut);font-size:13px;margin-top:5px}
+#statgame-v2 .filters{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+#statgame-v2 label{display:flex;flex-direction:column;gap:4px;color:var(--mut);font-size:13px;font-weight:650}
+#statgame-v2 select,#statgame-v2 input{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:6px;min-width:100px;font-size:14px}
+#statgame-v2 .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#statgame-v2 .metric{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:13px 15px;min-width:0}
+#statgame-v2 .metric .label{font-size:11px;font-weight:700;letter-spacing:.045em;color:var(--mut);text-transform:uppercase}
+#statgame-v2 .metric strong{font-size:29px;line-height:1.2;letter-spacing:-.04em;font-weight:780;display:block;margin:4px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+#statgame-v2 .metric small{font-size:12px;color:var(--mut)}
+#statgame-v2 .columns{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:14px;align-items:start}
+#statgame-v2 .panel{background:var(--paper);border:1px solid var(--line);border-radius:9px;min-width:0;overflow:hidden}
+#statgame-v2 .panelhead{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;padding:15px 15px 11px}
+#statgame-v2 h2{font-size:18px;font-weight:750;letter-spacing:-.02em}
+#statgame-v2 h3{font-size:14px;font-weight:720}
+#statgame-v2 .quietbutton{border:1px solid var(--line);background:var(--paper);color:var(--blue);border-radius:6px;padding:7px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+#statgame-v2 .tblwrap{overflow-x:auto}
+#statgame-v2 table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+#statgame-v2 th{color:var(--mut);background:var(--subtle);font-size:11px;text-transform:uppercase;letter-spacing:.055em;font-weight:750;white-space:nowrap;padding:9px 9px;text-align:left}
+#statgame-v2 td{padding:9px 9px;border-top:1px solid var(--line);white-space:nowrap}
+#statgame-v2 .numeric{text-align:right}
+#statgame-v2 td:first-child,#statgame-v2 th:first-child{padding-left:15px} #statgame-v2 td:last-child,#statgame-v2 th:last-child{padding-right:15px}
+#statgame-v2 tr.selected{background:light-dark(#eaf2ff,#243d62)} #statgame-v2 tr.selected td:first-child{border-left:3px solid var(--blue);padding-left:12px}
+#statgame-v2 .rank{font-weight:760;color:var(--mut)} #statgame-v2 .rank.top{color:var(--good)}
+#statgame-v2 .namecell{display:flex;align-items:center;gap:7px}
+#statgame-v2 .avatar{width:25px;height:25px;border-radius:50%;background:var(--subtle);border:1px solid var(--line);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:10px;flex:none}
+#statgame-v2 .person{border:0;padding:0;background:none;color:var(--ink);font-weight:700;text-align:left;font-size:14px} #statgame-v2 .person:hover{text-decoration:underline}
+#statgame-v2 .delta.up{color:var(--good)} #statgame-v2 .delta.down{color:var(--bad)} #statgame-v2 .delta{font-size:11px;color:var(--mut);font-weight:750;padding-left:2px}
+#statgame-v2 .good{color:var(--good)} #statgame-v2 .bad{color:var(--bad)} #statgame-v2 .score{font-weight:740}
+#statgame-v2 .stack{display:flex;flex-direction:column;gap:14px}
+#statgame-v2 .match{padding:0 15px 14px}
+#statgame-v2 .matchtop{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;background:var(--subtle);padding:13px 8px;border-radius:7px}
+#statgame-v2 .matchtop strong{display:block;font-size:22px;letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+#statgame-v2 .matchtop .vs{color:var(--mut);font-size:10px;font-weight:750}
+#statgame-v2 .matchname{font-size:12px;font-weight:680}
+#statgame-v2 .matchfoot{font-size:11px;color:var(--mut);margin-top:7px;text-align:center}
+#statgame-v2 .pickrow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:9px;align-items:center;padding:11px 15px;border-top:1px solid var(--line)}
+#statgame-v2 .rol{font-size:11px;font-weight:800;color:var(--blue);background:var(--subtle);padding:6px 3px;border-radius:5px;text-align:center}
+#statgame-v2 .pickname{font-weight:700;overflow-wrap:anywhere}
+#statgame-v2 .teammark{width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:4px} #statgame-v2 .pickdetail{font-size:12px;color:var(--mut);overflow-wrap:anywhere;margin-top:2px}
+#statgame-v2 .pickrow .score{font-size:15px}
+#statgame-v2 .chartbody{padding:0 12px 12px}
+#statgame-v2 .rankchart{width:100%;height:auto;display:block}
+#statgame-v2 .legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:3px 3px 2px;font-size:11px;color:var(--mut)} #statgame-v2 .legend span{display:flex;align-items:center;gap:4px} #statgame-v2 .legend b{width:9px;height:9px;border-radius:50%;display:inline-block}
+#statgame-v2 .recap{padding:14px 15px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#statgame-v2 .recap a,#statgame-v2 .link{color:var(--blue);font-weight:700;text-decoration:none;font-size:12px}
+#statgame-v2 .recap a:hover,#statgame-v2 .link:hover{text-decoration:underline}
+#statgame-v2 .compare td{white-space:normal;vertical-align:top}
+#statgame-v2 .compare td small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+#statgame-v2 .compare .val{font-weight:750;margin-top:4px;display:block}
+#statgame-v2 .winpick{background:light-dark(#eaf7f0,#223f37)} 
+#statgame-v2 .spaced{margin-top:14px}
+#statgame-v2 .explorebar{padding:10px 15px 14px;display:flex;flex-wrap:wrap;gap:9px;align-items:end}
+#statgame-v2 .explorebar label:first-child{flex:1;min-width:150px}
+#statgame-v2 .explorebar input{min-width:100px;width:100%}
+#statgame-v2 .pager{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-top:1px solid var(--line);gap:8px;color:var(--mut);font-size:12px}
+#statgame-v2 .pager button:disabled{opacity:.45;cursor:default}
+#statgame-v2 .archive{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#statgame-v2 .archive a{display:block;padding:11px 15px;border-top:1px solid var(--line);font-weight:650;text-decoration:none;color:var(--blue)}
+#statgame-v2 .archive a:hover{text-decoration:underline}
+#statgame-v2 .empty{padding:18px 15px;color:var(--mut)}
+#statgame-v2 .bottomnote{margin-top:13px;color:var(--mut);font-size:11px}
+@media(max-width:700px){#statgame-v2 .columns,#statgame-v2 .archive{grid-template-columns:1fr}#statgame-v2 .workspace{padding:16px 12px}#statgame-v2 .masthead{padding:12px 12px 0;gap:7px}#statgame-v2 nav{gap:13px}#statgame-v2 nav button{font-size:12px}#statgame-v2 .metric{padding:10px 9px}#statgame-v2 .metric strong{font-size:23px}#statgame-v2 .metric .label{font-size:10px}#statgame-v2 .metric small{font-size:10px}#statgame-v2 .metric-grid{gap:6px}#statgame-v2 .submit{font-size:12px;padding:7px 10px}#statgame-v2 .brandmark{font-size:16px}#statgame-v2 .brandmark small{font-size:9px}}
+@media(max-width:370px){#statgame-v2 .brandmark{font-size:14px}#statgame-v2 .emblem{height:30px;width:30px}#statgame-v2 nav{gap:10px}#statgame-v2 nav button{font-size:11px}#statgame-v2 td,#statgame-v2 th{padding:8px 5px}#statgame-v2 .avatar{display:none}#statgame-v2 .metric strong{font-size:20px}}
+</style>
+<header class="masthead">
+  <div class="brandmark"><div class="emblem">CFB</div><div>CFB Stat Game<small>Season scoreboard</small></div></div>
+  <a class="submit" href="https://docs.google.com/forms/d/e/1FAIpQLSdy_WqAQlK_0gPC1xwT2mQqQucHArM9Is8jbVH3l0bVMk-HKw/viewform" target="_blank" rel="noopener noreferrer">Submit picks</a>
+  <nav aria-label="Stat Game sections"><button data-page="dashboard" class="active">Scoreboard</button><button data-page="picks">My picks</button><button data-page="explore">Pick explorer</button><button data-page="archive">Archive</button></nav>
+</header>
+<main class="workspace">
+  <div class="pagehead"><div><h1 id="sg-title">Season standings</h1><div class="sub" id="sg-sub">Lower score wins</div></div>
+  <div class="filters" id="sg-filters"><label>Contestant<select id="sg-player" aria-label="Contestant"></select></label><label>Week<select id="sg-week" aria-label="Week"></select></label></div></div>
+  <div id="sg-content" aria-live="polite"></div>
+  <p class="bottomnote">Data loaded from the Stat Game workbook. Submissions use the existing Google Form.</p>
+</main>
+<script type="application/json" id="sg-data">
+__STAT_GAME_DATA__
+</script>
+<script>
+(function(){
+ const root=document.getElementById('statgame-v2'), data=JSON.parse(root.querySelector('#sg-data').textContent);
+ const rows=data.rows.map(a=>Object.fromEntries(data.fields.map((f,i)=>[f,a[i]])));
+ const names=[...new Set(rows.map(r=>r.Player))].sort(), weeks=[...new Set(rows.map(r=>r.Week))].sort((a,b)=>weekN(a)-weekN(b));
+ const roles=['Passing','Rushing','Receiving','Defensive'], abbr={Passing:'PASS',Rushing:'RUSH',Receiving:'REC',Defensive:'DEF'};
+ const fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:1}):'—';
+ const sum=rs=>rs.reduce((a,r)=>a+(typeof r.Score==='number'?r.Score:0),0);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function weekN(v){return v==='Bowls'?17:Number(v.replace('Week ',''))}
+ let page='dashboard', person=names.includes('Jacob')?'Jacob':names[0], week=weeks[weeks.length-1], rival=names.includes('Sam')?'Sam':names.find(n=>n!==person), search='', role='All roles', eperson='All contestants', eweek='All weeks', epage=0, sort='best';
+ const recapUrls=new Map(data.recaps.map(r=>[r.week,r.url]));
+ const content=root.querySelector('#sg-content'), playerSel=root.querySelector('#sg-player'), weekSel=root.querySelector('#sg-week');
+ function opts(vals,selected){return vals.map(v=>'<option'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join('')}
+ playerSel.innerHTML=opts(names,person); weekSel.innerHTML=opts(weeks,week);
+ playerSel.addEventListener('change',e=>{person=e.target.value;if(person===rival)rival=names.find(n=>n!==person);render()});
+ weekSel.addEventListener('change',e=>{week=e.target.value;render()});
+ root.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+ function go(p){page=p;root.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render()}
+ function rankList(w,weekly=false){
+  const grouped=names.map(n=>({name:n,rows:rows.filter(r=>r.Player===n&&(weekly?r.Week===w:weekN(r.Week)<=weekN(w)))})).filter(o=>o.rows.length);
+  return grouped.map(o=>({name:o.name,score:sum(o.rows)})).sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name)).map((o,i,a)=>({...o,rank:1+a.findIndex(x=>x.score===o.score)}))
+ }
+ function picksOf(n,w){return rows.filter(r=>r.Player===n&&r.Week===w)}
+ function recapLink(w,text){const url=recapUrls.get(w);return url?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(text)+'</a>':'<span class="sub">Recap not available</span>';}
+ function rolePicks(n,w){return roles.map(role=>picksOf(n,w).find(r=>r.Role===role)).filter(Boolean)}
+ function initials(n){return n.split(/\s+/).map(x=>x[0]).join('').slice(0,2)}
+ function metric(l,v,d){return '<div class="metric"><div class="label">'+esc(l)+'</div><strong>'+esc(v)+'</strong><small>'+esc(d)+'</small></div>'}
+ function teamLogo(t){const url=data.logos[t];return url?'<img class="teammark" alt="" loading="lazy" src="'+esc(url)+'">':'';}
+ function statLine(r){
+  if(!r||r.Pick==='No Pick')return r?'No selection':'No scored pick';
+  const st={Passing:[['Passing Yards','yd'],['Passing TDs','TD']],Rushing:[['Rushing Yards','yd'],['Rushing TDs','TD']],Receiving:[['Receiving Yards','yd'],['Receiving TDs','TD']],Defensive:[['Tackles','tkl'],['Interceptions','INT'],['Fumbles Recovered','FR']]}[r.Role]||[];
+  return st.map(([f,u])=>fmt(r[f])+' '+u).join(' · ')
+ }
+ function picksHTML(n,w){return rolePicks(n,w).map(r=>'<div class="pickrow"><span class="rol">'+abbr[r.Role]+'</span><div><div class="pickname">'+esc(r.Pick)+'</div><div class="pickdetail">'+(r.Pick==='No Pick'?'No selection':teamLogo(r.Team)+esc(r.Team)+' vs '+teamLogo(r.Opponent)+esc(r.Opponent))+' · '+esc(statLine(r))+'</div></div><span class="score '+(r.Score<0?'good':'')+'">'+fmt(r.Score)+'</span></div>').join('')||'<div class="empty">No scored picks.</div>'}
+ function matchHTML(){
+  const a=sum(picksOf(person,week)), b=sum(picksOf(rival,week)), diff=Math.abs(a-b), winner=a===b?'Tied':(a<b?person:rival)+' wins by '+fmt(diff);
+  return '<div class="match"><div class="matchtop"><div><div class="matchname">'+esc(person)+'</div><strong class="'+(a<b?'good':'')+'">'+fmt(a)+'</strong></div><div class="vs">VS</div><div><div class="matchname">'+esc(rival)+'</div><strong class="'+(b<a?'good':'')+'">'+fmt(b)+'</strong></div></div><div class="matchfoot">'+esc(winner)+' · '+esc(week)+'</div></div>'
+ }
+ function rankChart(list){
+  const wks=weeks.filter(w=>weekN(w)<=weekN(week)), series=[person,...list.map(x=>x.name).filter(n=>n!==person).slice(0,2)], co=['#3279db','#d5972f','#57a886'];
+  const W=340,H=146,pad={l:22,r:14,t:12,b:23}, max=Math.max(names.length,2), xx=i=>pad.l+(W-pad.l-pad.r)*(wks.length<=1?0:i/(wks.length-1)), yy=r=>pad.t+(H-pad.t-pad.b)*(r-1)/(max-1);
+  const marks=[1,Math.ceil(max/2),max].map(r=>'<line x1="'+pad.l+'" y1="'+yy(r)+'" x2="'+(W-pad.r)+'" y2="'+yy(r)+'" stroke="var(--line)" stroke-dasharray="3 3"/><text x="3" y="'+(yy(r)+4)+'" fill="var(--mut)" font-size="10">'+r+'</text>').join('');
+  const paths=series.map((n,k)=>{let points=wks.map((w,i)=>({i,r:rankList(w).find(x=>x.name===n)?.rank})).filter(o=>o.r);
+   return '<polyline fill="none" stroke="'+co[k]+'" stroke-width="2.3" stroke-linejoin="round" points="'+points.map(p=>xx(p.i)+','+yy(p.r)).join(' ')+'"/>'+points.map(p=>'<circle cx="'+xx(p.i)+'" cy="'+yy(p.r)+'" r="2.7" fill="'+co[k]+'"><title>'+esc(n)+' · '+esc(wks[p.i])+' · Rank '+p.r+'</title></circle>').join('')
+  }).join('');
+  const labs=[...new Set([0,Math.floor((wks.length-1)/2),wks.length-1])].map(i=>'<text x="'+xx(i)+'" y="'+(H-6)+'" text-anchor="'+(i===0?'start':i===wks.length-1?'end':'middle')+'" fill="var(--mut)" font-size="10">'+esc(wks[i])+'</text>').join('');
+  return '<svg class="rankchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative rank by week; first place at top">'+marks+paths+labs+'</svg><div class="legend">'+series.map((n,i)=>'<span><b style="background:'+co[i]+'"></b>'+esc(n)+'</span>').join('')+'</div>'
+ }
+ function dash(){
+  const standing=rankList(week), curr=standing.find(x=>x.name===person), leader=standing[0], weekly=rankList(week,true), wm=weekly.find(x=>x.name===person), prior=weekN(week)>1?rankList(weeks[weeks.indexOf(week)-1]):[], wh=weekly[0];
+  const by=Object.fromEntries(weekly.map(x=>[x.name,x.score]));
+  const table=standing.map(x=>{const old=prior.find(y=>y.name===x.name)?.rank, change=typeof old==='number'?old-x.rank:0;return '<tr class="'+(x.name===person?'selected':'')+'"><td class="rank '+(x.rank===1?'top':'')+'">'+x.rank+(change?'<span class="delta '+(change>0?'up':'down')+'"> '+(change>0?'↑':'↓')+Math.abs(change)+'</span>':'')+'</td><td><div class="namecell"><span class="avatar">'+esc(initials(x.name))+'</span><button class="person" data-person="'+esc(x.name)+'">'+esc(x.name)+'</button></div></td><td class="numeric score">'+fmt(x.score)+'</td><td class="numeric">'+(x.score===leader.score?'—':'+'+fmt(x.score-leader.score))+'</td><td class="numeric '+(x.name===wh.name?'good score':'')+'">'+fmt(by[x.name])+'</td></tr>'}).join('');
+  content.innerHTML='<div class="metric-grid">'+metric('Your rank','#'+curr.rank,'of '+standing.length+' contestants')+metric('Season score',fmt(curr.score),curr.score===leader.score?(standing[1]?fmt(standing[1].score-curr.score)+'-point lead over '+standing[1].name:'Leading the league'):fmt(curr.score-leader.score)+' points behind '+leader.name)+metric(week+' score',fmt(wm.score),'#'+wm.rank+' this week')+'</div><div class="columns"><section class="panel"><div class="panelhead"><div><h2>League standings</h2><p class="sub">Cumulative through '+esc(week)+'</p></div></div><div class="tblwrap"><table><thead><tr><th>Rank</th><th>Contestant</th><th class="numeric">Score</th><th class="numeric">Gap</th><th class="numeric">'+esc(week.replace('Week ','W'))+'</th></tr></thead><tbody>'+table+'</tbody></table></div></section><div class="stack"><section class="panel"><div class="panelhead"><div><h2>Head-to-head</h2><div class="sub">'+esc(week)+' totals</div></div><button class="quietbutton" data-go="picks">Compare</button></div>'+matchHTML()+'</section><section class="panel"><div class="panelhead"><div><h2>'+esc(person)+'’s picks</h2><p class="sub">'+esc(week)+'</p></div><button class="quietbutton" data-go="picks">Details</button></div>'+picksHTML(person,week)+'</section><section class="panel"><div class="panelhead"><h2>Rank race</h2></div><div class="chartbody">'+rankChart(standing)+'</div></section></div></div><section class="panel spaced recap"><div><h3>'+esc(week)+' recap</h3><div class="sub">Read the week’s full results</div></div>'+recapLink(week,'Open PDF')+'</section>'
+ }
+ function compare(){
+  const ap=rolePicks(person,week),bp=rolePicks(rival,week);
+  const table=roles.map(r=>{const a=ap.find(x=>x.Role===r),b=bp.find(x=>x.Role===r);return '<tr><td><span class="rol">'+abbr[r]+'</span></td>'+[a,b].map((x,i)=>'<td class="'+(x&&a&&b&&x.Score<(i===0?b.Score:a.Score)?'winpick':'')+'">'+(x?'<strong>'+esc(x.Pick)+'</strong><small>'+esc(x.Team)+' · '+esc(statLine(x))+'</small><span class="val">'+fmt(x.Score)+'</span>':'—')+'</td>').join('')+'</tr>'}).join('');
+  const all=picksOf(person,week);
+  const breakdown=weeks.map(w=>{const rs=rolePicks(person,w);return '<tr'+(w===week?' class="selected"':'')+'><td>'+esc(w)+'</td>'+roles.map(r=>'<td class="numeric">'+fmt(rs.find(x=>x.Role===r)?.Score)+'</td>').join('')+'<td class="numeric score">'+fmt(sum(rs))+'</td></tr>'}).join('');
+  const totals=roles.map(r=>sum(rows.filter(x=>x.Player===person&&x.Role===r)));
+  content.innerHTML='<div class="columns"><section class="panel"><div class="panelhead"><div><h2>'+esc(person)+' vs '+esc(rival)+'</h2><div class="sub">'+esc(week)+' · lower score wins</div></div><label>Opponent<select id="sg-rival">'+opts(names.filter(n=>n!==person),rival)+'</select></label></div>'+matchHTML()+'<div class="tblwrap"><table class="compare"><thead><tr><th>Role</th><th>'+esc(person)+'</th><th>'+esc(rival)+'</th></tr></thead><tbody>'+table+'</tbody></table></div></section><section class="panel"><div class="panelhead"><div><h2>Pick history</h2><div class="sub">'+esc(person)+' · '+rows.filter(x=>x.Player===person).length+' recorded picks</div></div><button class="quietbutton" data-person-explore="'+esc(person)+'">Search history</button></div>'+picksHTML(person,week)+'</section></div><section class="panel spaced"><div class="panelhead"><h2>Season by category</h2></div><div class="tblwrap"><table><thead><tr><th>Week</th>'+roles.map(r=>'<th class="numeric">'+abbr[r]+'</th>').join('')+'<th class="numeric">Total</th></tr></thead><tbody>'+breakdown+'<tr class="selected"><td><strong>Season</strong></td>'+totals.map(x=>'<td class="numeric score">'+fmt(x)+'</td>').join('')+'<td class="numeric score">'+fmt(totals.reduce((a,b)=>a+b,0))+'</td></tr></tbody></table></div></section>';
+  root.querySelector('#sg-rival').addEventListener('change',e=>{rival=e.target.value;render()})
+ }
+ function explorer(){
+  content.innerHTML='<section class="panel"><div class="panelhead"><div><h2>All recorded picks</h2><div class="sub">Search used picks, teams, or contestants.</div></div></div><div class="explorebar"><label>Search<input id="sg-search" placeholder="Player or team…" value="'+esc(search)+'"></label><label>Role<select id="sg-role">'+opts(['All roles',...roles],role)+'</select></label><label>Contestant<select id="sg-eperson">'+opts(['All contestants',...names],eperson)+'</select></label><label>Week<select id="sg-eweek">'+opts(['All weeks',...weeks],eweek)+'</select></label><label>Sort<select id="sg-sort"><option value="best" '+(sort==='best'?'selected':'')+'>Best score</option><option value="worst" '+(sort==='worst'?'selected':'')+'>Worst score</option><option value="recent" '+(sort==='recent'?'selected':'')+'>Newest</option></select></label></div><div id="sg-results"></div></section>';
+  const controls=[['sg-search','input',v=>search=v],['sg-role','change',v=>role=v],['sg-eperson','change',v=>eperson=v],['sg-eweek','change',v=>eweek=v],['sg-sort','change',v=>sort=v]];
+  controls.forEach(([id,evt,fn])=>root.querySelector('#'+id).addEventListener(evt,e=>{fn(e.target.value);epage=0;results()}));results()
+ }
+ function results(){
+  const matches=rows.filter(r=>(role==='All roles'||r.Role===role)&&(eperson==='All contestants'||r.Player===eperson)&&(eweek==='All weeks'||r.Week===eweek)&&[r.Pick,r.Team,r.Opponent,r.Player].some(x=>String(x).toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>sort==='recent'?weekN(b.Week)-weekN(a.Week):sort==='best'?a.Score-b.Score:b.Score-a.Score);
+  const size=15, start=epage*size, rs=matches.slice(start,start+size);
+  root.querySelector('#sg-results').innerHTML='<div class="tblwrap"><table><thead><tr><th>Pick</th><th>Role</th><th>Contestant</th><th>Week</th><th class="numeric">Score</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><strong>'+esc(r.Pick)+'</strong><div class="pickdetail">'+esc(r.Team)+' vs '+esc(r.Opponent)+'</div></td><td><span class="rol">'+abbr[r.Role]+'</span></td><td>'+esc(r.Player)+'</td><td>'+esc(r.Week)+'</td><td class="numeric score '+(r.Score<0?'good':'')+'">'+fmt(r.Score)+'</td></tr>').join('')+'</tbody></table></div>'+(rs.length?'':'<div class="empty">No picks match your filters.</div>')+'<div class="pager"><span>'+fmt(matches.length)+' matches'+(rs.length?' · '+(start+1)+'–'+(start+rs.length):'')+'</span><div><button class="quietbutton" id="sg-prev" '+(epage===0?'disabled':'')+'>Previous</button> <button class="quietbutton" id="sg-next" '+(start+size>=matches.length?'disabled':'')+'>Next</button></div></div>';
+  root.querySelector('#sg-prev').onclick=()=>{epage--;results()};root.querySelector('#sg-next').onclick=()=>{epage++;results()}
+ }
+ function archive(){
+  const years=[...new Set(data.past.map(r=>r[0]))].sort((a,b)=>b-a);
+  content.innerHTML='<div class="archive"><section class="panel"><div class="panelhead"><h2>Weekly recaps</h2></div>'+Array.from(recapUrls.keys()).sort((a,b)=>weekN(b)-weekN(a)).map(w=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(recapUrls.get(w))+'">'+esc(w)+' recap <span style="float:right">PDF</span></a>').join('')+'</section><section class="panel"><div class="panelhead"><h2>Past standings</h2><label>Season<select id="sg-year">'+opts(years,years[0])+'</select></label></div><div id="sg-past"></div></section></div>';
+  const ys=root.querySelector('#sg-year');function draw(){const yr=Number(ys.value);root.querySelector('#sg-past').innerHTML='<div class="tblwrap"><table><thead><tr><th>Rank</th><th>Contestant</th><th class="numeric">Score</th></tr></thead><tbody>'+data.past.filter(r=>r[0]===yr).sort((a,b)=>a[1]-b[1]).map(r=>'<tr><td class="rank '+(r[1]===1?'top':'')+'">'+esc(r[1])+'</td><td><strong>'+esc(r[2])+'</strong></td><td class="numeric">'+fmt(r[3])+'</td></tr>').join('')+'</tbody></table></div>'}
+  ys.onchange=draw;draw()
+ }
+ function render(){
+  root.querySelector('#sg-title').textContent={dashboard:'Season standings',picks:'My picks',explore:'Pick explorer',archive:'League archive'}[page];
+  root.querySelector('#sg-sub').textContent={dashboard:'Through '+week+' · Lower score wins',picks:'Contestant breakdown and weekly matchups',explore:'All '+rows.length+' scored selections',archive:'Recaps and past seasons'}[page];
+  root.querySelector('#sg-filters').style.display=(page==='dashboard'||page==='picks')?'flex':'none';
+  ({dashboard:dash,picks:compare,explore:explorer,archive:archive}[page])()
+ }
+ content.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)go(b.dataset.go);if(b.dataset.person){person=b.dataset.person;playerSel.value=person;if(person===rival)rival=names.find(n=>n!==person);go('picks')}if(b.dataset.personExplore){eperson=b.dataset.personExplore;search='';role='All roles';eweek='All weeks';epage=0;go('explore')}});
+ render();
+})();
+</script>
+</div>
+
+</body>
+</html>

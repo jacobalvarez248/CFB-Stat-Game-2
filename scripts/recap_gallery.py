@@ -1,6 +1,7 @@
 """Render the actual image-dominant collage pages in each weekly recap."""
 from pathlib import Path
 import re
+import json
 from urllib.parse import quote
 
 import pymupdf
@@ -28,7 +29,8 @@ def render_gallery(recap_dir: Path, output: Path, repo: str, header_photos: list
         photo_dir.mkdir(parents=True, exist_ok=True)
         for old in photo_dir.glob("*.webp"):
             old.unlink()
-    seen_photos = set()
+    crop_file = recap_dir.parent.parent / "site" / "header_crops.json"
+    crops = json.loads(crop_file.read_text()) if crop_file.exists() else {}
     for pdf in sorted(recap_dir.glob("*.pdf")):
         match = re.match(r"^(Week \d+|Bowls)\b", pdf.name, re.I)
         if not match:
@@ -43,7 +45,7 @@ def render_gallery(recap_dir: Path, output: Path, repo: str, header_photos: list
                 # A standings chart/graph is never a collage by itself.
                 if i == 0 or len(page.get_text().strip()) > 120:
                     continue
-                images = page.get_image_info(hashes=header_photos is not None)
+                images = page.get_image_info()
                 boxes = [pymupdf.Rect(im["bbox"]) & page.rect for im in images]
                 boxes = [box for box in boxes if not box.is_empty and box.get_area() > 0]
                 if not boxes or sum(b.get_area() for b in boxes) < 0.16 * page.rect.get_area():
@@ -62,25 +64,20 @@ def render_gallery(recap_dir: Path, output: Path, repo: str, header_photos: list
                 thumb = full.copy()
                 thumb.thumbnail((320, 320), Image.Resampling.LANCZOS)
                 thumb.save(gallery_dir / f"{key}-thumb.webp", quality=78, method=4)
-                # Each picture is extracted at its original placement. Single-image
-                # pages may be flattened collages, so do not guess at their borders.
-                if header_photos is not None and len(images) > 1:
-                    for k, im in enumerate(images, 1):
-                        rect = pymupdf.Rect(im["bbox"]) & page.rect
-                        digest = im.get("digest")
-                        if (rect.is_empty or rect.width < 70 or rect.height < 60
-                                or im["width"] < 300 or im["height"] < 180
-                                or not .75 <= rect.width / rect.height <= 3.5
-                                or (digest is not None and digest in seen_photos)):
-                            continue
-                        ratio = min(640 / rect.width, 420 / rect.height, 3)
-                        pic = page.get_pixmap(matrix=pymupdf.Matrix(ratio, ratio),
-                                             clip=rect, alpha=False, colorspace=pymupdf.csRGB)
-                        photo = Image.frombytes("RGB", (pic.width, pic.height), pic.samples)
+                # Some PDF exporters rasterize full collage pages in horizontal
+                # strips. Use reviewed individual-picture boundaries instead
+                # of treating those strips as separate photos.
+                if header_photos is not None:
+                    for k, box in enumerate(crops.get(key, []), 1):
+                        x1, y1, x2, y2 = box
+                        if not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
+                            raise ValueError(f"Invalid header crop: {key} {box}")
+                        rect = (round(x1 * full.width), round(y1 * full.height),
+                                round(x2 * full.width), round(y2 * full.height))
+                        photo = full.crop(rect)
+                        photo.thumbnail((720, 480), Image.Resampling.LANCZOS)
                         filename = f"{key}-i{k:02d}.webp"
-                        photo.save(photo_dir / filename, quality=80, method=4)
-                        if digest is not None:
-                            seen_photos.add(digest)
+                        photo.save(photo_dir / filename, quality=84, method=4)
                         header_photos.append({"src": f"header-photos/{filename}",
                                               "week": week, "page": i + 1})
                 group.append({
@@ -93,5 +90,17 @@ def render_gallery(recap_dir: Path, output: Path, repo: str, header_photos: list
             slide["ordinal"] = j
             slide["count"] = len(group)
             slides.append(slide)
+    # Optional standalone photos can be uploaded without editing crop coordinates.
+    if header_photos is not None:
+        from PIL import ImageOps
+        for path in sorted((recap_dir.parent / "header-photos").glob("*")):
+            if path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+                continue
+            with Image.open(path) as image:
+                photo = ImageOps.exif_transpose(image).convert("RGB")
+                photo.thumbnail((720, 480), Image.Resampling.LANCZOS)
+                filename = f"upload-{len(header_photos):04d}.webp"
+                photo.save(photo_dir / filename, quality=84, method=4)
+                header_photos.append({"src": f"header-photos/{filename}"})
     # Newest recap first, original collage order within each week.
     return sorted(slides, key=lambda s: (-week_number(s["week"]), s["page"]))

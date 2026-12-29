@@ -89,11 +89,53 @@ body {margin:0}
 #statgame-v2 .bottomnote{margin-top:13px;color:var(--mut);font-size:11px}
 @media(max-width:700px){#statgame-v2 .columns,#statgame-v2 .archive{grid-template-columns:1fr}#statgame-v2 .workspace{padding:16px 12px}#statgame-v2 .masthead{padding:12px 12px 0;gap:7px}#statgame-v2 nav{gap:13px}#statgame-v2 nav button{font-size:12px}#statgame-v2 .metric{padding:10px 9px}#statgame-v2 .metric strong{font-size:23px}#statgame-v2 .metric .label{font-size:10px}#statgame-v2 .metric small{font-size:10px}#statgame-v2 .metric-grid{gap:6px}#statgame-v2 .submit{font-size:12px;padding:7px 10px}#statgame-v2 .brandmark{font-size:16px}#statgame-v2 .brandmark small{font-size:9px}}
 @media(max-width:370px){#statgame-v2 .brandmark{font-size:14px}#statgame-v2 .emblem{height:30px;width:30px}#statgame-v2 nav{gap:10px}#statgame-v2 nav button{font-size:11px}#statgame-v2 td,#statgame-v2 th{padding:8px 5px}#statgame-v2 .avatar{display:none}#statgame-v2 .metric strong{font-size:20px}}
+
+#statgame-v2 .chaos-spotlight{margin-bottom:14px;display:flex;gap:14px;align-items:center;padding:10px 14px;background:var(--paper)}
+#statgame-v2 .chaos-cover{width:76px;height:76px;object-fit:contain;background:#14223a;border-radius:6px;flex:none}
+#statgame-v2 .chaos-caption{min-width:0;flex:1}
+#statgame-v2 .chaos-caption h2{font-size:16px}
+#statgame-v2 .chaos-action{background:var(--brand);color:#fff;border:0;padding:10px 13px;border-radius:7px;font-size:14px;font-weight:750;white-space:nowrap}
+#statgame-v2 .chaos-action:hover{background:#254c8d}
+#statgame-v2 .chaos-layout{max-width:1050px;margin:0 auto}
+#statgame-v2 .chaos-head{align-items:center;flex-wrap:wrap;padding:17px 18px}
+#statgame-v2 .chaos-stage{height:clamp(340px,65vh,710px);background:#101a29;display:flex;align-items:center;justify-content:center;position:relative;padding:10px;touch-action:pan-y;overflow:hidden}
+#statgame-v2 .chaos-stage a{width:100%;height:100%;display:flex;justify-content:center;align-items:center}
+#statgame-v2 .chaos-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:3px}
+#statgame-v2 .chaos-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line)}
+#statgame-v2 .chaos-toolbar button{min-height:39px}
+#statgame-v2 .chaos-toolbar button:disabled{opacity:.45;cursor:default}
+#statgame-v2 .chaos-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#statgame-v2 .chaos-counter{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;font-weight:650}
+#statgame-v2 .chaos-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#statgame-v2 .chaos-rail{display:flex;overflow-x:auto;gap:8px;padding:12px 18px;scrollbar-width:thin;background:var(--subtle);scroll-snap-type:x proximity}
+#statgame-v2 .chaos-thumb{flex:0 0 92px;width:92px;min-height:103px;border:2px solid transparent;background:var(--paper);border-radius:7px;padding:4px;display:flex;flex-direction:column;gap:3px;align-items:center;color:var(--ink);scroll-snap-align:start}
+#statgame-v2 .chaos-thumb[aria-pressed="true"]{border-color:var(--blue);background:light-dark(#eaf2ff,#243d62)}
+#statgame-v2 .chaos-thumb:hover{border-color:var(--line)}
+#statgame-v2 .chaos-thumb[aria-pressed="true"]:hover{border-color:var(--blue)}
+#statgame-v2 .chaos-thumb img{height:72px;width:80px;object-fit:contain;background:#17243a;border-radius:3px}
+#statgame-v2 .chaos-thumb span{font-size:11px;line-height:1.2;text-align:center;font-weight:700;white-space:nowrap}
+#statgame-v2 .chaos-source{padding:13px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#statgame-v2 .chaos-source .sub{margin:0}
+@media(max-width:700px){
+ #statgame-v2 .chaos-spotlight{padding:8px 10px;gap:9px}
+ #statgame-v2 .chaos-cover{width:56px;height:64px}
+ #statgame-v2 .chaos-caption h2{font-size:14px}
+ #statgame-v2 .chaos-caption .sub{font-size:11px}
+ #statgame-v2 .chaos-action{font-size:12px;padding:8px 10px}
+ #statgame-v2 .chaos-head{padding:12px}
+ #statgame-v2 .chaos-stage{height:clamp(260px,57vh,480px);padding:6px}
+ #statgame-v2 .chaos-toolbar,#statgame-v2 .chaos-source{padding:10px 12px}
+ #statgame-v2 .chaos-thumb{flex-basis:82px;width:82px}
+ #statgame-v2 .chaos-thumb img{width:70px}
+ #statgame-v2 .chaos-rail{padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){#statgame-v2 .chaos-rail{scroll-behavior:auto}}
+
 </style>
 <header class="masthead">
   <div class="brandmark"><div class="emblem">CFB</div><div>CFB Stat Game<small>Season scoreboard</small></div></div>
   <a class="submit" href="https://docs.google.com/forms/d/e/1FAIpQLSdy_WqAQlK_0gPC1xwT2mQqQucHArM9Is8jbVH3l0bVMk-HKw/viewform" target="_blank" rel="noopener noreferrer">Submit picks</a>
-  <nav aria-label="Stat Game sections"><button data-page="dashboard" class="active">Scoreboard</button><button data-page="picks">My picks</button><button data-page="explore">Pick explorer</button><button data-page="archive">Archive</button></nav>
+  <nav aria-label="Stat Game sections"><button data-page="dashboard" class="active">Scoreboard</button><button data-page="picks">My picks</button><button data-page="explore">Pick explorer</button><button data-page="chaos">CFB Chaos</button><button data-page="archive">Archive</button></nav>
 </header>
 <main class="workspace">
   <div class="pagehead"><div><h1 id="sg-title">Season standings</h1><div class="sub" id="sg-sub">Lower score wins</div></div>
@@ -116,13 +158,15 @@ __STAT_GAME_DATA__
  function weekN(v){return v==='Bowls'?17:Number(v.replace('Week ',''))}
  let page='dashboard', person=names.includes('Jacob')?'Jacob':names[0], week=weeks[weeks.length-1], rival=names.includes('Sam')?'Sam':names.find(n=>n!==person), search='', role='All roles', eperson='All contestants', eweek='All weeks', epage=0, sort='best';
  const recapUrls=new Map(data.recaps.map(r=>[r.week,r.url]));
+ const gallery=Array.isArray(data.gallery)?data.gallery:[], galleryWeeks=[...new Set(gallery.map(s=>s.week))];
+ let gweek='All weeks',gindex=0,gPlaying=false,gTimer=null;
  const content=root.querySelector('#sg-content'), playerSel=root.querySelector('#sg-player'), weekSel=root.querySelector('#sg-week');
  function opts(vals,selected){return vals.map(v=>'<option'+(v===selected?' selected':'')+'>'+esc(v)+'</option>').join('')}
  playerSel.innerHTML=opts(names,person); weekSel.innerHTML=opts(weeks,week);
  playerSel.addEventListener('change',e=>{person=e.target.value;if(person===rival)rival=names.find(n=>n!==person);render()});
  weekSel.addEventListener('change',e=>{week=e.target.value;render()});
  root.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
- function go(p){page=p;root.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render()}
+ function go(p){if(p!=='chaos')stopSlideshow();page=p;root.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render()}
  function rankList(w,weekly=false){
   const grouped=names.map(n=>({name:n,rows:rows.filter(r=>r.Player===n&&(weekly?r.Week===w:weekN(r.Week)<=weekN(w)))})).filter(o=>o.rows.length);
   return grouped.map(o=>({name:o.name,score:sum(o.rows)})).sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name)).map((o,i,a)=>({...o,rank:1+a.findIndex(x=>x.score===o.score)}))
@@ -157,7 +201,7 @@ __STAT_GAME_DATA__
   const standing=rankList(week), curr=standing.find(x=>x.name===person), leader=standing[0], weekly=rankList(week,true), wm=weekly.find(x=>x.name===person), prior=weeks.indexOf(week)>0?rankList(weeks[weeks.indexOf(week)-1]):[], wh=weekly[0];
   const by=Object.fromEntries(weekly.map(x=>[x.name,x.score]));
   const table=standing.map(x=>{const old=prior.find(y=>y.name===x.name)?.rank, change=typeof old==='number'?old-x.rank:0;return '<tr class="'+(x.name===person?'selected':'')+'"><td class="rank '+(x.rank===1?'top':'')+'">'+x.rank+(change?'<span class="delta '+(change>0?'up':'down')+'"> '+(change>0?'↑':'↓')+Math.abs(change)+'</span>':'')+'</td><td><div class="namecell"><span class="avatar">'+esc(initials(x.name))+'</span><button class="person" data-person="'+esc(x.name)+'">'+esc(x.name)+'</button></div></td><td class="numeric score">'+fmt(x.score)+'</td><td class="numeric">'+(x.score===leader.score?'—':'+'+fmt(x.score-leader.score))+'</td><td class="numeric '+(by[x.name]===wh.score?'good score':'')+'">'+fmt(by[x.name])+'</td></tr>'}).join('');
-  content.innerHTML='<div class="metric-grid">'+metric(person=== 'Jacob'?'Your rank':person+' rank',curr?'#'+curr.rank:'—','of '+standing.length+' contestants')+metric('Season score',fmt(curr?.score),!curr?'No scored picks yet':curr.score===leader.score?(standing[1]&&standing[1].score===leader.score?'Tied for the lead':standing[1]?fmt(standing[1].score-curr.score)+'-point lead over '+standing[1].name:'Leading the league'):fmt(curr.score-leader.score)+' points behind '+leader.name)+metric(week+' score',fmt(wm?.score),wm?(weekly.filter(x=>x.rank===wm.rank).length>1?'Tied #'+wm.rank:'#'+wm.rank)+' this week':'No scored picks yet')+'</div><div class="columns"><section class="panel"><div class="panelhead"><div><h2>League standings</h2><p class="sub">Cumulative through '+esc(week)+'</p></div></div><div class="tblwrap"><table><thead><tr><th>Rank</th><th>Contestant</th><th class="numeric">Score</th><th class="numeric">Gap</th><th class="numeric">'+esc(week.replace('Week ','W'))+'</th></tr></thead><tbody>'+table+'</tbody></table></div></section><div class="stack"><section class="panel"><div class="panelhead"><div><h2>Head-to-head</h2><div class="sub">'+esc(week)+' totals</div></div><button class="quietbutton" data-go="picks">Compare</button></div>'+matchHTML()+'</section><section class="panel"><div class="panelhead"><div><h2>'+esc(person)+'’s picks</h2><p class="sub">'+esc(week)+'</p></div><button class="quietbutton" data-go="picks">Details</button></div>'+picksHTML(person,week)+'</section><section class="panel"><div class="panelhead"><h2>Rank race</h2></div><div class="chartbody">'+rankChart(standing)+'</div></section></div></div><section class="panel spaced recap"><div><h3>'+esc(week)+' recap</h3><div class="sub">Read the week’s full results</div></div>'+recapLink(week,'Open PDF')+'</section>'
+  content.innerHTML='<div class="metric-grid">'+metric(person=== 'Jacob'?'Your rank':person+' rank',curr?'#'+curr.rank:'—','of '+standing.length+' contestants')+metric('Season score',fmt(curr?.score),!curr?'No scored picks yet':curr.score===leader.score?(standing[1]&&standing[1].score===leader.score?'Tied for the lead':standing[1]?fmt(standing[1].score-curr.score)+'-point lead over '+standing[1].name:'Leading the league'):fmt(curr.score-leader.score)+' points behind '+leader.name)+metric(week+' score',fmt(wm?.score),wm?(weekly.filter(x=>x.rank===wm.rank).length>1?'Tied #'+wm.rank:'#'+wm.rank)+' this week':'No scored picks yet')+'</div>'+spotlightHTML()+'<div class="columns"><section class="panel"><div class="panelhead"><div><h2>League standings</h2><p class="sub">Cumulative through '+esc(week)+'</p></div></div><div class="tblwrap"><table><thead><tr><th>Rank</th><th>Contestant</th><th class="numeric">Score</th><th class="numeric">Gap</th><th class="numeric">'+esc(week.replace('Week ','W'))+'</th></tr></thead><tbody>'+table+'</tbody></table></div></section><div class="stack"><section class="panel"><div class="panelhead"><div><h2>Head-to-head</h2><div class="sub">'+esc(week)+' totals</div></div><button class="quietbutton" data-go="picks">Compare</button></div>'+matchHTML()+'</section><section class="panel"><div class="panelhead"><div><h2>'+esc(person)+'’s picks</h2><p class="sub">'+esc(week)+'</p></div><button class="quietbutton" data-go="picks">Details</button></div>'+picksHTML(person,week)+'</section><section class="panel"><div class="panelhead"><h2>Rank race</h2></div><div class="chartbody">'+rankChart(standing)+'</div></section></div></div><section class="panel spaced recap"><div><h3>'+esc(week)+' recap</h3><div class="sub">Read the week’s full results</div></div>'+recapLink(week,'Open PDF')+'</section>'
  }
  function compare(){
   const ap=rolePicks(person,week),bp=rolePicks(rival,week);
@@ -179,6 +223,72 @@ __STAT_GAME_DATA__
   root.querySelector('#sg-results').innerHTML='<div class="tblwrap"><table><thead><tr><th>Pick</th><th>Role</th><th>Contestant</th><th>Week</th><th class="numeric">Score</th></tr></thead><tbody>'+rs.map(r=>'<tr><td><strong>'+esc(r.Pick)+'</strong><div class="pickdetail">'+esc(r.Team)+' vs '+esc(r.Opponent)+'</div></td><td><span class="rol">'+abbr[r.Role]+'</span></td><td>'+esc(r.Player)+'</td><td>'+esc(r.Week)+'</td><td class="numeric score '+(r.Score<0?'good':'')+'">'+fmt(r.Score)+'</td></tr>').join('')+'</tbody></table></div>'+(rs.length?'':'<div class="empty">No picks match your filters.</div>')+'<div class="pager"><span>'+fmt(matches.length)+' matches'+(rs.length?' · '+(start+1)+'–'+(start+rs.length):'')+'</span><div><button class="quietbutton" id="sg-prev" '+(epage===0?'disabled':'')+'>Previous</button> <button class="quietbutton" id="sg-next" '+(start+size>=matches.length?'disabled':'')+'>Next</button></div></div>';
   root.querySelector('#sg-prev').onclick=()=>{epage--;results()};root.querySelector('#sg-next').onclick=()=>{epage++;results()}
  }
+
+ function galleryItems(){return gweek==='All weeks'?gallery:gallery.filter(s=>s.week===gweek)}
+ function spotlightHTML(){
+  if(!gallery.length)return '';
+  const set=gallery.filter(s=>s.week===week), featured=set[0]||gallery[0];
+  return '<section class="panel chaos-spotlight"><img class="chaos-cover" src="'+esc(featured.thumb)+'" alt="" loading="lazy"><div class="chaos-caption"><h2>Only in College Football</h2><p class="sub">'+esc(featured.week)+' · '+featured.count+' collage'+(featured.count===1?'':'s')+' from the recap</p></div><button type="button" class="chaos-action" data-gallery-week="'+esc(featured.week)+'">See the chaos</button></section>'
+ }
+ function stopSlideshow(){
+  gPlaying=false;
+  if(gTimer!==null){clearInterval(gTimer);gTimer=null}
+ }
+ function setPlaying(on){
+  stopSlideshow();
+  const items=galleryItems();
+  if(on&&items.length>1){
+   gPlaying=true;
+   gTimer=setInterval(()=>{if(page==='chaos'&&!document.hidden)galleryStep(1)},6000);
+  }
+  const play=root.querySelector('#sg-chaos-play');
+  if(play){play.textContent=gPlaying?'Pause':'Play slideshow';play.setAttribute('aria-pressed',String(gPlaying))}
+ }
+ function galleryStep(delta,manual=false){const items=galleryItems();if(!items.length)return;if(manual)setPlaying(false);gindex=(gindex+delta+items.length)%items.length;drawGallerySlide()}
+ function drawGallerySlide(){
+  const items=galleryItems();if(!items.length)return;
+  gindex=Math.max(0,Math.min(gindex,items.length-1));
+  const s=items[gindex],pic=root.querySelector('#sg-chaos-image');
+  pic.src=s.src;pic.alt=s.week+' recap collage '+s.ordinal+' of '+s.count;pic.width=s.width;pic.height=s.height;
+  root.querySelector('#sg-chaos-full').href=s.src;
+  root.querySelector('#sg-chaos-title').textContent=s.week;
+  root.querySelector('#sg-chaos-description').textContent='Collage '+s.ordinal+' of '+s.count+' · PDF page '+s.page;
+  root.querySelector('#sg-chaos-count').textContent=(gindex+1)+' / '+items.length;
+  root.querySelector('#sg-chaos-pdf').href=s.pdfUrl;
+  root.querySelector('#sg-chaos-prev').disabled=items.length<2;
+  root.querySelector('#sg-chaos-next').disabled=items.length<2;
+  root.querySelector('#sg-chaos-play').disabled=items.length<2;
+  root.querySelector('#sg-chaos-random').disabled=items.length<2;
+  root.querySelector('#sg-chaos-play').textContent=gPlaying?'Pause':'Play slideshow';
+  const rail=root.querySelector('#sg-chaos-rail');
+  const thumbs=rail.querySelectorAll('button[data-slide-index]');
+  thumbs.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===gindex)));
+  const active=thumbs[gindex];
+  if(active){
+   const parentRect=rail.getBoundingClientRect(), childRect=active.getBoundingClientRect();
+   if(childRect.left<parentRect.left||childRect.right>parentRect.right) rail.scrollLeft+=childRect.left-parentRect.left-12;
+  }
+ }
+ function chaos(){
+  const items=galleryItems();
+  if(!items.length){content.innerHTML='<section class="panel"><div class="empty">No collage pages were detected in the recap PDFs yet.</div></section>';return}
+  gindex=Math.max(0,Math.min(gindex,items.length-1));
+  const s=items[gindex];
+  content.innerHTML='<div class="chaos-layout"><section class="panel"><div class="panelhead chaos-head"><div><h2 id="sg-chaos-title">'+esc(s.week)+'</h2><p class="sub" id="sg-chaos-description">Collage '+s.ordinal+' of '+s.count+' · PDF page '+s.page+'</p></div><label>Browse by week<select id="sg-chaos-week">'+opts(['All weeks',...galleryWeeks],gweek)+'</select></label></div><div class="chaos-stage" id="sg-chaos-stage" tabindex="0" aria-label="Collage viewer. Use left and right arrow keys to change slides."><a id="sg-chaos-full" href="'+esc(s.src)+'" target="_blank" rel="noopener noreferrer" aria-label="Open full-size collage"><img id="sg-chaos-image" src="'+esc(s.src)+'" alt="'+esc(s.week+' recap collage '+s.ordinal+' of '+s.count)+'" width="'+s.width+'" height="'+s.height+'"></a></div><div class="chaos-toolbar"><div class="chaos-controls"><button id="sg-chaos-prev" class="quietbutton" type="button">Previous</button><button id="sg-chaos-play" class="quietbutton" type="button" aria-pressed="false">Play slideshow</button><button id="sg-chaos-next" class="quietbutton" type="button">Next</button><button id="sg-chaos-random" class="quietbutton" type="button">Random</button></div><div class="chaos-meta"><span id="sg-chaos-count" class="chaos-counter" aria-live="polite">'+(gindex+1)+' / '+items.length+'</span><a class="link" id="sg-chaos-pdf" href="'+esc(s.pdfUrl)+'" target="_blank" rel="noopener noreferrer">Full recap PDF</a></div></div><div id="sg-chaos-rail" class="chaos-rail" aria-label="Collage thumbnails">'+items.map((item,i)=>'<button type="button" class="chaos-thumb" data-slide-index="'+i+'" aria-pressed="'+(i===gindex)+'" aria-label="'+esc(item.week+' collage '+item.ordinal)+'"><img src="'+esc(item.thumb)+'" alt="" loading="lazy"><span>'+esc(item.week)+' · '+item.ordinal+'</span></button>').join('')+'</div><div class="chaos-source"><p class="sub">From the original weekly recap collages. Click an image to open it full size.</p></div></section></div>';
+  root.querySelector('#sg-chaos-week').onchange=e=>{setPlaying(false);gweek=e.target.value;gindex=0;chaos()};
+  root.querySelector('#sg-chaos-prev').onclick=()=>galleryStep(-1,true);
+  root.querySelector('#sg-chaos-next').onclick=()=>galleryStep(1,true);
+  root.querySelector('#sg-chaos-play').onclick=()=>setPlaying(!gPlaying);
+  root.querySelector('#sg-chaos-random').onclick=()=>{const n=galleryItems().length;if(n>1)galleryStep(1+Math.floor(Math.random()*(n-1)),true)};
+  root.querySelector('#sg-chaos-rail').onclick=e=>{const b=e.target.closest('button[data-slide-index]');if(b){setPlaying(false);gindex=Number(b.dataset.slideIndex);drawGallerySlide()}};
+  const stage=root.querySelector('#sg-chaos-stage');
+  stage.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();galleryStep(e.key==='ArrowLeft'?-1:1,true)}};
+  let start=null;
+  stage.addEventListener('touchstart',e=>{start={x:e.changedTouches[0].clientX,y:e.changedTouches[0].clientY}},{passive:true});
+  stage.addEventListener('touchend',e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){galleryStep(dx<0?1:-1,true)}start=null},{passive:true});
+  drawGallerySlide();
+ }
+
  function archive(){
   const years=[...new Set(data.past.map(r=>r[0]))].sort((a,b)=>b-a);
   content.innerHTML='<div class="archive"><section class="panel"><div class="panelhead"><h2>Weekly recaps</h2></div>'+Array.from(recapUrls.keys()).sort((a,b)=>weekN(b)-weekN(a)).map(w=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(recapUrls.get(w))+'">'+esc(w)+' recap <span style="float:right">PDF</span></a>').join('')+'</section><section class="panel"><div class="panelhead"><h2>Past standings</h2><label>Season<select id="sg-year">'+opts(years,years[0])+'</select></label></div><div id="sg-past"></div></section></div>';
@@ -186,12 +296,12 @@ __STAT_GAME_DATA__
   ys.onchange=draw;draw()
  }
  function render(){
-  root.querySelector('#sg-title').textContent={dashboard:'Season standings',picks:'My picks',explore:'Pick explorer',archive:'League archive'}[page];
-  root.querySelector('#sg-sub').textContent={dashboard:'Through '+week+' · Lower score wins',picks:'Contestant breakdown and weekly matchups',explore:'All '+rows.length+' scored selections',archive:'Recaps and past seasons'}[page];
+  root.querySelector('#sg-title').textContent={dashboard:'Season standings',picks:'My picks',explore:'Pick explorer',chaos:'Only in College Football',archive:'League archive'}[page];
+  root.querySelector('#sg-sub').textContent={dashboard:'Through '+week+' · Lower score wins',picks:'Contestant breakdown and weekly matchups',explore:'All '+rows.length+' scored selections',chaos:gallery.length+' collages across '+galleryWeeks.length+' recaps',archive:'Recaps and past seasons'}[page];
   root.querySelector('#sg-filters').style.display=(page==='dashboard'||page==='picks')?'flex':'none';
-  ({dashboard:dash,picks:compare,explore:explorer,archive:archive}[page])()
+  ({dashboard:dash,picks:compare,explore:explorer,chaos:chaos,archive:archive}[page])()
  }
- content.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)go(b.dataset.go);if(b.dataset.person){person=b.dataset.person;playerSel.value=person;if(person===rival)rival=names.find(n=>n!==person);go('picks')}if(b.dataset.personExplore){eperson=b.dataset.personExplore;search='';role='All roles';eweek='All weeks';epage=0;go('explore')}});
+ content.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.galleryWeek){setPlaying(false);gweek='All weeks';gindex=Math.max(0,gallery.findIndex(item=>item.week===b.dataset.galleryWeek));go('chaos')}if(b.dataset.go)go(b.dataset.go);if(b.dataset.person){person=b.dataset.person;playerSel.value=person;if(person===rival)rival=names.find(n=>n!==person);go('picks')}if(b.dataset.personExplore){eperson=b.dataset.personExplore;search='';role='All roles';eweek='All weeks';epage=0;go('explore')}});
  render();
 })();
 </script>

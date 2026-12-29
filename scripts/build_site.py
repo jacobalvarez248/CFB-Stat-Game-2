@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 from openpyxl import load_workbook
+from recap_gallery import render_gallery
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = [
@@ -75,9 +76,11 @@ def main():
     template = (ROOT/"site"/"index.template.html").read_text(encoding="utf-8")
     if template.count("__STAT_GAME_DATA__") != 1:
         raise ValueError("Expected exactly one data placeholder")
-    text = json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace("</","<\\/")
     output = ROOT/args.output
     output.mkdir(parents=True,exist_ok=True)
+    data["gallery"] = render_gallery(ROOT/"assets"/"recaps", output, REPO)
+    print(f"Rendered {len(data['gallery'])} collage pages.")
+    text = json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace("</","<\\/")
     (output/"index.html").write_text(template.replace("__STAT_GAME_DATA__",text),encoding="utf-8")
     (output/".nojekyll").touch()
     print(f"Rendered {len(data['rows'])} scored selections, {len(set(r[0] for r in data['rows']))} contestants, {len(data['recaps'])} recaps; {data['pending']} pending scores.")
